@@ -1,8 +1,8 @@
 // Guarda as telas para abrir rápido. Os DADOS nunca ficam guardados aqui.
 var VERSAO = 'comccec-v1';
 var ARQUIVOS = ['./', 'index.html', 'config.js', 'manifest.webmanifest',
-  'fonts/oswald-latin-500-normal.woff2', 'fonts/oswald-latin-600-normal.woff2', 'fonts/oswald-latin-700-normal.woff2',
-  'fonts/lato-latin-400-normal.woff2', 'fonts/lato-latin-700-normal.woff2', 'icons/icon-192.png'];
+  'oswald-latin-500-normal.woff2', 'oswald-latin-600-normal.woff2', 'oswald-latin-700-normal.woff2',
+  'lato-latin-400-normal.woff2', 'lato-latin-700-normal.woff2', 'icon-192.png'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(VERSAO).then(function (c) { return c.addAll(ARQUIVOS); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener('activate', function (e) { e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k !== VERSAO; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); })); });
 self.addEventListener('fetch', function (e) {
